@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Early Warning AI - Disaster Detection</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.8); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .pulse-glow { animation: pulse-glow 2s infinite; }
+        .float { animation: float 3s ease-in-out infinite; }
+        .shake { animation: shake 0.5s ease-in-out infinite; }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+    <!-- Hero Section -->
+    <div class="gradient-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-20 left-20 text-6xl">🐘</div>
+            <div class="absolute top-40 right-32 text-4xl float">🦅</div>
+            <div class="absolute bottom-32 left-40 text-5xl">🐸</div>
+            <div class="absolute bottom-20 right-20 text-4xl float">🐋</div>
+        </div>
+        
+        <div class="text-center z-10 max-w-4xl mx-auto px-6">
+            <h1 class="text-6xl font-bold mb-6 bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">
+                Animal Early Warning AI
+            </h1>
+            <p class="text-2xl mb-8 text-blue-100">
+                Harnessing Nature's Sixth Sense to Predict Natural Disasters
+            </p>
+            <button onclick="scrollToDemo()" class="bg-orange-500 hover:bg-orange-600 px-8 py-4 rounded-full text-xl font-semibold transition-all duration-300 pulse-glow">
+                Explore the Technology 🚀
+            </button>
+        </div>
+    </div>
+
+    <!-- Technology Overview -->
+    <div id="demo" class="bg-gray-800 py-16">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-blue-400">How Technology Detects Animal Disaster Patterns</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- GPS Tracking -->
+                <div class="bg-gray-700 rounded-xl p-6 hover:bg-gray-600 transition-all duration-300 cursor-pointer" onclick="showTechDetail('gps')">
+                    <div class="text-4xl mb-4">📍</div>
+                    <h3 class="text-xl font-bold mb-3 text-green-400">GPS + Movement AI</h3>
+                    <p class="text-gray-300">Track unusual migration patterns and fleeing behavior in real-time</p>
+                </div>
+
+                <!-- Acoustic Monitoring -->
+                <div class="bg-gray-700 rounded-xl p-6 hover:bg-gray-600 transition-all duration-300 cursor-pointer" onclick="showTechDetail('acoustic')">
+                    <div class="text-4xl mb-4">🎤</div>
+                    <h3 class="text-xl font-bold mb-3 text-purple-400">Sound Pattern AI</h3>
+                    <p class="text-gray-300">Analyze panic calls and abnormal vocalizations from wildlife</p>
+                </div>
+
+                <!-- Vision Monitoring -->
+                <div class="bg-gray-700 rounded-xl p-6 hover:bg-gray-600 transition-all duration-300 cursor-pointer" onclick="showTechDetail('vision')">
+                    <div class="text-4xl mb-4">📹</div>
+                    <h3 class="text-xl font-bold mb-3 text-yellow-400">Computer Vision</h3>
+                    <p class="text-gray-300">Detect abnormal gatherings and behavioral changes via cameras</p>
+                </div>
+
+                <!-- Biometric Sensors -->
+                <div class="bg-gray-700 rounded-xl p-6 hover:bg-gray-600 transition-all duration-300 cursor-pointer" onclick="showTechDetail('biometric')">
+                    <div class="text-4xl mb-4">💓</div>
+                    <h3 class="text-xl font-bold mb-3 text-red-400">Biometric Sensors</h3>
+                    <p class="text-gray-300">Monitor heart rate and stress levels in farm animals</p>
+                </div>
+
+                <!-- Multi-Sensor Fusion -->
+                <div class="bg-gray-700 rounded-xl p-6 hover:bg-gray-600 transition-all duration-300 cursor-pointer" onclick="showTechDetail('fusion')">
+                    <div class="text-4xl mb-4">🧠</div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-400">AI Data Fusion</h3>
+                    <p class="text-gray-300">Combine all signals with environmental data for predictions</p>
+                </div>
+
+                <!-- Alert System -->
+                <div class="bg-gray-700 rounded-xl p-6 hover:bg-gray-600 transition-all duration-300 cursor-pointer" onclick="showTechDetail('alerts')">
+                    <div class="text-4xl mb-4">🚨</div>
+                    <h3 class="text-xl font-bold mb-3 text-orange-400">Early Warning System</h3>
+                    <p class="text-gray-300">Send instant alerts to communities and authorities</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Demo Section -->
+    <div class="bg-gray-900 py-16">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-orange-400">Interactive Disaster Detection Demo</h2>
+            
+            <!-- Disaster Type Selector -->
+            <div class="flex justify-center mb-8 space-x-4">
+                <button onclick="simulateDisaster('earthquake')" class="bg-red-600 hover:bg-red-700 px-6 py-3 rounded-lg font-semibold transition-all">
+                    🌍 Earthquake
+                </button>
+                <button onclick="simulateDisaster('tsunami')" class="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-semibold transition-all">
+                    🌊 Tsunami
+                </button>
+                <button onclick="simulateDisaster('wildfire')" class="bg-orange-600 hover:bg-orange-700 px-6 py-3 rounded-lg font-semibold transition-all">
+                    🔥 Wildfire
+                </button>
+                <button onclick="simulateDisaster('storm')" class="bg-purple-600 hover:bg-purple-700 px-6 py-3 rounded-lg font-semibold transition-all">
+                    ⛈️ Storm
+                </button>
+            </div>
+
+            <!-- Simulation Display -->
+            <div id="simulation" class="bg-gray-800 rounded-xl p-8 min-h-96">
+                <div class="text-center text-gray-400">
+                    <div class="text-6xl mb-4">🌍</div>
+                    <h3 class="text-2xl mb-4">Select a disaster type above to see how animals react</h3>
+                    <p>Watch as AI detects unusual animal behavior patterns and triggers early warnings</p>
+                </div>
+            </div>
+
+            <!-- Alert Status -->
+            <div id="alertStatus" class="mt-8 text-center hidden">
+                <div class="bg-red-600 text-white px-6 py-4 rounded-lg inline-block pulse-glow">
+                    <div class="text-2xl font-bold">🚨 DISASTER ALERT TRIGGERED</div>
+                    <div id="alertMessage" class="mt-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Real-world Examples -->
+    <div class="bg-gray-800 py-16">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-green-400">Real-World Research Examples</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-700 rounded-xl p-6">
+                    <div class="text-4xl mb-4">🐘</div>
+                    <h3 class="text-xl font-bold mb-3 text-blue-400">Elephants in Sri Lanka</h3>
+                    <p class="text-gray-300">GPS tracking showed elephants moving to higher ground hours before the 2004 tsunami struck</p>
+                </div>
+
+                <div class="bg-gray-700 rounded-xl p-6">
+                    <div class="text-4xl mb-4">🐕</div>
+                    <h3 class="text-xl font-bold mb-3 text-purple-400">Dogs & Cats in Japan</h3>
+                    <p class="text-gray-300">Increased restlessness and unusual behavior observed before major earthquakes</p>
+                </div>
+
+                <div class="bg-gray-700 rounded-xl p-6">
+                    <div class="text-4xl mb-4">🐐</div>
+                    <h3 class="text-xl font-bold mb-3 text-yellow-400">Goats in Italy</h3>
+                    <p class="text-gray-300">Accelerometer data showed behavioral changes before volcanic eruptions on Mount Etna</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tech Detail Modal -->
+    <div id="techModal" class="fixed inset-0 bg-black bg-opacity-75 hidden items-center justify-center z-50">
+        <div class="bg-gray-800 rounded-xl p-8 max-w-2xl mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="modalTitle" class="text-2xl font-bold text-blue-400"></h3>
+                <button onclick="closeTechModal()" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            <div id="modalContent" class="text-gray-300"></div>
+        </div>
+    </div>
+
+    <script>
+        function scrollToDemo() {
+            document.getElementById('demo').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showTechDetail(tech) {
+            const modal = document.getElementById('techModal');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+            
+            const techDetails = {
+                gps: {
+                    title: '📍 GPS + Movement AI',
+                    content: `
+                        <div class="space-y-4">
+                            <p><strong>How it works:</strong> GPS collars and ear tags track animal movements in real-time.</p>
+                            <p><strong>AI Analysis:</strong> Machine learning algorithms detect unusual migration patterns, sudden fleeing behavior, or abnormal gathering locations.</p>
+                            <p><strong>Example:</strong> Elephants in Thailand were tracked moving uphill 30 minutes before tsunami waves hit the coast.</p>
+                            <p><strong>Technology:</strong> Satellite GPS, accelerometers, and movement pattern recognition AI.</p>
+                            
+                            <div class="bg-gray-900 rounded-lg p-4 mt-4">
+                                <h4 class="text-lg font-bold mb-3 text-yellow-400">🎯 Live GPS Tracking Demo</h4>
+                                <div id="gpsDemo" class="bg-gray-800 rounded p-4 h-64 relative overflow-hidden">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-green-900 to-blue-900 opacity-30"></div>
+                                    <div class="relative z-10">
+                                        <div class="text-center mb-2">
+                                            <span class="text-sm text-gray-400">Elephant Herd GPS Tracking - Thailand Coast</span>
+                                        </div>
+                                        <div class="grid grid-cols-8 gap-1 h-48">
+                                            <div class="elephant-dot bg-green-400 w-3 h-3 rounded-full" style="grid-column: 2; grid-row: 6;" data-normal="true">🐘</div>
+                                            <div class="elephant-dot bg-green-400 w-3 h-3 rounded-full" style="grid-column: 3; grid-row: 6;" data-normal="true">🐘</div>
+                                            <div class="elephant-dot bg-green-400 w-3 h-3 rounded-full" style="grid-column: 2; grid-row: 7;" data-normal="true">🐘</div>
+                                            <div class="elephant-dot bg-green-400 w-3 h-3 rounded-full" style="grid-column: 4; grid-row: 7;" data-normal="true">🐘</div>
+                                        </div>
+                                        <div class="text-center mt-2">
+                                            <button onclick="simulateGPSAlert()" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded text-sm">
+                                                Simulate Tsunami Approach
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="gpsStatus" class="mt-2 text-sm text-gray-400">Status: Normal grazing behavior detected</div>
+                            </div>
+                        </div>
+                    `
+                },
+                acoustic: {
+                    title: '🎤 Sound Pattern AI',
+                    content: `
+                        <div class="space-y-4">
+                            <p><strong>How it works:</strong> Microphone arrays placed in forests and oceans capture animal vocalizations.</p>
+                            <p><strong>AI Analysis:</strong> Deep learning models analyze frequency patterns, call intensity, and timing of animal sounds.</p>
+                            <p><strong>Example:</strong> Frogs change their calling patterns 24-48 hours before major storms arrive.</p>
+                            <p><strong>Technology:</strong> Acoustic sensors, spectral analysis, and neural networks for sound classification.</p>
+                            
+                            <div class="bg-gray-900 rounded-lg p-4 mt-4">
+                                <h4 class="text-lg font-bold mb-3 text-purple-400">🎵 Sound Pattern Analysis Demo</h4>
+                                <div class="bg-gray-800 rounded p-4">
+                                    <div class="text-center mb-4">
+                                        <span class="text-sm text-gray-400">Frog Chorus Analysis - Amazon Rainforest</span>
+                                    </div>
+                                    <div class="space-y-3">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-sm">Normal Pattern:</span>
+                                            <div class="flex space-x-1">
+                                                <div class="w-2 h-8 bg-green-400 rounded"></div>
+                                                <div class="w-2 h-6 bg-green-400 rounded"></div>
+                                                <div class="w-2 h-10 bg-green-400 rounded"></div>
+                                                <div class="w-2 h-7 bg-green-400 rounded"></div>
+                                                <div class="w-2 h-9 bg-green-400 rounded"></div>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-sm">Current Pattern:</span>
+                                            <div id="soundPattern" class="flex space-x-1">
+                                                <div class="w-2 h-8 bg-green-400 rounded sound-bar"></div>
+                                                <div class="w-2 h-6 bg-green-400 rounded sound-bar"></div>
+                                                <div class="w-2 h-10 bg-green-400 rounded sound-bar"></div>
+                                                <div class="w-2 h-7 bg-green-400 rounded sound-bar"></div>
+                                                <div class="w-2 h-9 bg-green-400 rounded sound-bar"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-center mt-4">
+                                        <button onclick="simulateAcousticAlert()" class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded text-sm">
+                                            Simulate Storm Approach
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="acousticStatus" class="mt-2 text-sm text-gray-400">Status: Normal calling patterns detected</div>
+                            </div>
+                        </div>
+                    `
+                },
+                vision: {
+                    title: '📹 Computer Vision',
+                    content: `
+                        <div class="space-y-4">
+                            <p><strong>How it works:</strong> Camera traps and surveillance systems monitor animal behavior 24/7.</p>
+                            <p><strong>AI Analysis:</strong> Computer vision detects abnormal flocking, aggressive behavior, or sudden activity spikes.</p>
+                            <p><strong>Example:</strong> Birds gathering in unusual formations before earthquakes in California.</p>
+                            <p><strong>Technology:</strong> High-resolution cameras, motion detection, and behavioral analysis algorithms.</p>
+                            
+                            <div class="bg-gray-900 rounded-lg p-4 mt-4">
+                                <h4 class="text-lg font-bold mb-3 text-yellow-400">📸 Computer Vision Demo</h4>
+                                <div class="bg-gray-800 rounded p-4">
+                                    <div class="text-center mb-4">
+                                        <span class="text-sm text-gray-400">Bird Flock Monitoring - California Forest</span>
+                                    </div>
+                                    <div id="visionDemo" class="bg-gradient-to-b from-blue-900 to-green-900 rounded h-32 relative overflow-hidden">
+                                        <div class="absolute inset-0 opacity-50">
+                                            <div class="bird-normal absolute top-4 left-8 text-lg">🐦</div>
+                                            <div class="bird-normal absolute top-8 left-16 text-lg">🐦</div>
+                                            <div class="bird-normal absolute top-12 left-12 text-lg">🐦</div>
+                                            <div class="bird-normal absolute top-6 right-20 text-lg">🐦</div>
+                                            <div class="bird-normal absolute top-16 right-16 text-lg">🐦</div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 grid grid-cols-2 gap-4 text-sm">
+                                        <div>
+                                            <span class="text-green-400">✓ Normal Activity:</span> 5 birds
+                                        </div>
+                                        <div id="visionActivity">
+                                            <span class="text-green-400">✓ Behavior:</span> Foraging
+                                        </div>
+                                    </div>
+                                    <div class="text-center mt-4">
+                                        <button onclick="simulateVisionAlert()" class="bg-yellow-600 hover:bg-yellow-700 px-4 py-2 rounded text-sm">
+                                            Simulate Earthquake Precursor
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="visionStatus" class="mt-2 text-sm text-gray-400">Status: Normal foraging behavior detected</div>
+                            </div>
+                        </div>
+                    `
+                },
+                biometric: {
+                    title: '💓 Biometric Sensors',
+                    content: `
+                        <div class="space-y-4">
+                            <p><strong>How it works:</strong> Wearable devices monitor heart rate, body temperature, and stress hormones in farm animals.</p>
+                            <p><strong>AI Analysis:</strong> Algorithms detect collective stress spikes that correlate with seismic activity.</p>
+                            <p><strong>Example:</strong> Cattle showing elevated stress levels 6 hours before earthquake in Japan.</p>
+                            <p><strong>Technology:</strong> IoT sensors, physiological monitoring, and stress pattern recognition.</p>
+                            
+                            <div class="bg-gray-900 rounded-lg p-4 mt-4">
+                                <h4 class="text-lg font-bold mb-3 text-red-400">💗 Biometric Monitoring Demo</h4>
+                                <div class="bg-gray-800 rounded p-4">
+                                    <div class="text-center mb-4">
+                                        <span class="text-sm text-gray-400">Cattle Herd Monitoring - Japanese Farm</span>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div class="space-y-2">
+                                            <div class="text-sm text-gray-300">Heart Rate (BPM)</div>
+                                            <div class="bg-gray-700 rounded p-2">
+                                                <div class="flex items-center justify-between">
+                                                    <span class="text-xs">🐄 Cow #1:</span>
+                                                    <span id="heartRate1" class="text-green-400">72</span>
+                                                </div>
+                                                <div class="flex items-center justify-between">
+                                                    <span class="text-xs">🐄 Cow #2:</span>
+                                                    <span id="heartRate2" class="text-green-400">68</span>
+                                                </div>
+                                                <div class="flex items-center justify-between">
+                                                    <span class="text-xs">🐄 Cow #3:</span>
+                                                    <span id="heartRate3" class="text-green-400">75</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="space-y-2">
+                                            <div class="text-sm text-gray-300">Stress Level</div>
+                                            <div class="bg-gray-700 rounded p-2">
+                                                <div class="flex items-center justify-between">
+                                                    <span class="text-xs">Cortisol:</span>
+                                                    <span id="stressLevel" class="text-green-400">Normal</span>
+                                                </div>
+                                                <div class="flex items-center justify-between">
+                                                    <span class="text-xs">Activity:</span>
+                                                    <span id="activityLevel" class="text-green-400">Calm</span>
+                                                </div>
+                                                <div class="flex items-center justify-between">
+                                                    <span class="text-xs">Temperature:</span>
+                                                    <span id="tempLevel" class="text-green-400">38.5°C</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-center mt-4">
+                                        <button onclick="simulateBiometricAlert()" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded text-sm">
+                                            Simulate Seismic Activity
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="biometricStatus" class="mt-2 text-sm text-gray-400">Status: All animals showing normal vital signs</div>
+                            </div>
+                        </div>
+                    `
+                },
+                fusion: {
+                    title: '🧠 AI Data Fusion',
+                    content: `
+                        <div class="space-y-4">
+                            <p><strong>How it works:</strong> Combines animal behavior data with environmental sensors (seismic, weather, ocean currents).</p>
+                            <p><strong>AI Analysis:</strong> Multi-modal AI finds correlations between animal signals and disaster precursors.</p>
+                            <p><strong>Example:</strong> Combining whale migration data with ocean temperature changes to predict tsunamis.</p>
+                            <p><strong>Technology:</strong> Data fusion algorithms, predictive modeling, and ensemble learning methods.</p>
+                            
+                            <div class="bg-gray-900 rounded-lg p-4 mt-4">
+                                <h4 class="text-lg font-bold mb-3 text-blue-400">🔗 Multi-Sensor Fusion Demo</h4>
+                                <div class="bg-gray-800 rounded p-4">
+                                    <div class="text-center mb-4">
+                                        <span class="text-sm text-gray-400">Integrated Monitoring System - Pacific Coast</span>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-3 text-xs">
+                                        <div class="bg-gray-700 rounded p-2">
+                                            <div class="text-green-400 font-bold">🐋 Marine Life</div>
+                                            <div id="whaleData" class="text-gray-300">Migration: Normal</div>
+                                            <div id="whaleVocal" class="text-gray-300">Vocals: Stable</div>
+                                        </div>
+                                        <div class="bg-gray-700 rounded p-2">
+                                            <div class="text-yellow-400 font-bold">🌊 Ocean Data</div>
+                                            <div id="oceanTemp" class="text-gray-300">Temp: 18.5°C</div>
+                                            <div id="oceanCurrent" class="text-gray-300">Current: Normal</div>
+                                        </div>
+                                        <div class="bg-gray-700 rounded p-2">
+                                            <div class="text-red-400 font-bold">🌍 Seismic</div>
+                                            <div id="seismicData" class="text-gray-300">Activity: Low</div>
+                                            <div id="seismicTrend" class="text-gray-300">Trend: Stable</div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 bg-gray-700 rounded p-3">
+                                        <div class="text-center text-sm font-bold text-blue-400 mb-2">AI Correlation Analysis</div>
+                                        <div class="flex justify-center">
+                                            <div id="fusionMeter" class="w-32 h-4 bg-gray-600 rounded-full overflow-hidden">
+                                                <div class="h-full bg-green-400 rounded-full transition-all duration-1000" style="width: 15%"></div>
+                                            </div>
+                                        </div>
+                                        <div id="fusionScore" class="text-center text-xs text-gray-400 mt-1">Risk Score: 15% (Normal)</div>
+                                    </div>
+                                    <div class="text-center mt-4">
+                                        <button onclick="simulateFusionAlert()" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded text-sm">
+                                            Simulate Multi-Sensor Alert
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="fusionStatus" class="mt-2 text-sm text-gray-400">Status: All systems normal - no correlations detected</div>
+                            </div>
+                        </div>
+                    `
+                },
+                alerts: {
+                    title: '🚨 Early Warning System',
+                    content: `
+                        <div class="space-y-4">
+                            <p><strong>How it works:</strong> When AI confidence exceeds threshold, automated alerts are sent to authorities and communities.</p>
+                            <p><strong>Alert Methods:</strong> SMS, mobile apps, sirens, radio broadcasts, and emergency services.</p>
+                            <p><strong>Example:</strong> 15-minute advance warning for coastal communities based on elephant behavior.</p>
+                            <p><strong>Technology:</strong> Real-time communication networks, emergency broadcast systems, and mobile alert platforms.</p>
+                            
+                            <div class="bg-gray-900 rounded-lg p-4 mt-4">
+                                <h4 class="text-lg font-bold mb-3 text-orange-400">📢 Alert System Demo</h4>
+                                <div class="bg-gray-800 rounded p-4">
+                                    <div class="text-center mb-4">
+                                        <span class="text-sm text-gray-400">Emergency Alert Network - Coastal Region</span>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div class="space-y-2">
+                                            <div class="text-sm text-gray-300">Alert Channels</div>
+                                            <div class="space-y-1 text-xs">
+                                                <div id="smsAlert" class="flex items-center space-x-2">
+                                                    <div class="w-2 h-2 bg-gray-500 rounded-full"></div>
+                                                    <span>📱 SMS Network</span>
+                                                </div>
+                                                <div id="appAlert" class="flex items-center space-x-2">
+                                                    <div class="w-2 h-2 bg-gray-500 rounded-full"></div>
+                                                    <span>📲 Mobile Apps</span>
+                                                </div>
+                                                <div id="sirenAlert" class="flex items-center space-x-2">
+                                                    <div class="w-2 h-2 bg-gray-500 rounded-full"></div>
+                                                    <span>🚨 Emergency Sirens</span>
+                                                </div>
+                                                <div id="radioAlert" class="flex items-center space-x-2">
+                                                    <div class="w-2 h-2 bg-gray-500 rounded-full"></div>
+                                                    <span>📻 Radio Broadcast</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="space-y-2">
+                                            <div class="text-sm text-gray-300">Coverage Status</div>
+                                            <div class="bg-gray-700 rounded p-2 text-xs">
+                                                <div class="flex justify-between">
+                                                    <span>Population:</span>
+                                                    <span id="population" class="text-green-400">45,000</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span>Coverage:</span>
+                                                    <span id="coverage" class="text-green-400">98.5%</span>
+                                                </div>
+                                                <div class="flex justify-between">
+                                                    <span>Response Time:</span>
+                                                    <span id="responseTime" class="text-green-400">< 30 sec</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-center mt-4">
+                                        <button onclick="simulateAlertSystem()" class="bg-orange-600 hover:bg-orange-700 px-4 py-2 rounded text-sm">
+                                            Test Alert System
+                                        </button>
+                                    </div>
+                                </div>
+                                <div id="alertSystemStatus" class="mt-2 text-sm text-gray-400">Status: Alert system ready - all channels operational</div>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+            
+            title.textContent = techDetails[tech].title;
+            content.innerHTML = techDetails[tech].content;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeTechModal() {
+            const modal = document.getElementById('techModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function simulateDisaster(type) {
+            const simulation = document.getElementById('simulation');
+            const alertStatus = document.getElementById('alertStatus');
+            const alertMessage = document.getElementById('alertMessage');
+            
+            const scenarios = {
+                earthquake: {
+                    title: '🌍 Earthquake Detection Simulation',
+                    animals: ['🐕', '🐈', '🐎', '🐄'],
+                    behaviors: [
+                        'Dogs showing increased restlessness and barking',
+                        'Cats hiding in unusual places',
+                        'Horses refusing to enter stables',
+                        'Cattle gathering in open fields'
+                    ],
+                    timeline: [
+                        '6 hours before: Biometric sensors detect elevated stress in farm animals',
+                        '3 hours before: GPS tracking shows unusual animal movements',
+                        '1 hour before: Acoustic monitoring picks up increased animal vocalizations',
+                        '15 minutes before: AI triggers earthquake alert'
+                    ],
+                    alertMsg: 'Earthquake predicted based on animal behavior patterns. Magnitude 6.2 expected in 15 minutes.'
+                },
+                tsunami: {
+                    title: '🌊 Tsunami Detection Simulation',
+                    animals: ['🐘', '🦅', '🐋', '🐠'],
+                    behaviors: [
+                        'Elephants moving rapidly to higher ground',
+                        'Birds flying inland in large flocks',
+                        'Whales changing migration routes',
+                        'Fish swimming in unusual patterns'
+                    ],
+                    timeline: [
+                        '2 hours before: GPS shows elephants moving uphill',
+                        '90 minutes before: Whale acoustic patterns change dramatically',
+                        '45 minutes before: Massive bird migration detected',
+                        '20 minutes before: AI confirms tsunami threat'
+                    ],
+                    alertMsg: 'Tsunami warning issued based on marine and land animal behavior. Estimated arrival in 20 minutes.'
+                },
+                wildfire: {
+                    title: '🔥 Wildfire Detection Simulation',
+                    animals: ['🦌', '🐻', '🦔', '🐿️'],
+                    behaviors: [
+                        'Deer fleeing forest areas en masse',
+                        'Bears abandoning territory early',
+                        'Small mammals moving to water sources',
+                        'Squirrels showing agitated behavior'
+                    ],
+                    timeline: [
+                        '4 hours before: Camera traps detect mass animal exodus',
+                        '2 hours before: GPS collars show coordinated movement away from area',
+                        '1 hour before: Acoustic sensors pick up distress calls',
+                        '30 minutes before: AI predicts wildfire outbreak'
+                    ],
+                    alertMsg: 'Wildfire risk extremely high based on wildlife evacuation patterns. Immediate evacuation recommended.'
+                },
+                storm: {
+                    title: '⛈️ Storm Detection Simulation',
+                    animals: ['🐸', '🦆', '🐦', '🦇'],
+                    behaviors: [
+                        'Frogs changing calling patterns',
+                        'Ducks seeking shelter early',
+                        'Birds altering flight paths',
+                        'Bats showing unusual roosting behavior'
+                    ],
+                    timeline: [
+                        '48 hours before: Frog vocalizations change frequency',
+                        '24 hours before: Bird migration patterns shift',
+                        '12 hours before: Bat echolocation patterns alter',
+                        '6 hours before: AI predicts severe storm'
+                    ],
+                    alertMsg: 'Severe storm approaching based on amphibian and bird behavior analysis. Category 3 hurricane expected.'
+                }
+            };
+            
+            const scenario = scenarios[type];
+            
+            simulation.innerHTML = `
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-bold text-center text-orange-400">${scenario.title}</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-gray-700 rounded-lg p-4">
+                            <h4 class="text-lg font-bold mb-3 text-blue-400">Animal Behaviors Detected</h4>
+                            <div class="space-y-2">
+                                ${scenario.behaviors.map((behavior, index) => `
+                                    <div class="flex items-center space-x-3">
+                                        <span class="text-2xl shake">${scenario.animals[index]}</span>
+                                        <span class="text-sm">${behavior}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-700 rounded-lg p-4">
+                            <h4 class="text-lg font-bold mb-3 text-green-400">AI Detection Timeline</h4>
+                            <div class="space-y-2">
+                                ${scenario.timeline.map(event => `
+                                    <div class="text-sm flex items-center space-x-2">
+                                        <span class="w-2 h-2 bg-green-400 rounded-full"></span>
+                                        <span>${event}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Show alert after 3 seconds
+            setTimeout(() => {
+                alertMessage.textContent = scenario.alertMsg;
+                alertStatus.classList.remove('hidden');
+                
+                // Hide alert after 10 seconds
+                setTimeout(() => {
+                    alertStatus.classList.add('hidden');
+                }, 10000);
+            }, 3000);
+        }
+
+        // Interactive demo functions
+        function simulateGPSAlert() {
+            const elephants = document.querySelectorAll('.elephant-dot');
+            const status = document.getElementById('gpsStatus');
+            
+            // Move elephants uphill (higher grid positions)
+            elephants.forEach((elephant, index) => {
+                elephant.style.gridRow = Math.max(1, parseInt(elephant.style.gridRow) - 2);
+                elephant.classList.remove('bg-green-400');
+                elephant.classList.add('bg-red-500', 'shake');
+            });
+            
+            status.textContent = '⚠️ ALERT: Unusual uphill migration detected - possible tsunami threat!';
+            status.classList.remove('text-gray-400');
+            status.classList.add('text-red-400');
+            
+            setTimeout(() => {
+                elephants.forEach(elephant => {
+                    elephant.classList.remove('shake');
+                });
+            }, 3000);
+        }
+
+        function simulateAcousticAlert() {
+            const soundBars = document.querySelectorAll('.sound-bar');
+            const status = document.getElementById('acousticStatus');
+            
+            // Change sound pattern to erratic
+            soundBars.forEach((bar, index) => {
+                const newHeight = Math.random() * 60 + 20;
+                bar.style.height = newHeight + 'px';
+                bar.classList.remove('bg-green-400');
+                bar.classList.add('bg-red-500');
+            });
+            
+            status.textContent = '⚠️ ALERT: Abnormal vocalization patterns detected - storm approaching!';
+            status.classList.remove('text-gray-400');
+            status.classList.add('text-red-400');
+        }
+
+        function simulateVisionAlert() {
+            const visionDemo = document.getElementById('visionDemo');
+            const activity = document.getElementById('visionActivity');
+            const status = document.getElementById('visionStatus');
+            
+            // Add more birds in flocking pattern
+            visionDemo.innerHTML = `
+                <div class="absolute inset-0 opacity-70">
+                    <div class="absolute top-2 left-4 text-lg shake">🐦</div>
+                    <div class="absolute top-4 left-8 text-lg shake">🐦</div>
+                    <div class="absolute top-2 left-12 text-lg shake">🐦</div>
+                    <div class="absolute top-6 left-16 text-lg shake">🐦</div>
+                    <div class="absolute top-8 left-20 text-lg shake">🐦</div>
+                    <div class="absolute top-4 left-24 text-lg shake">🐦</div>
+                    <div class="absolute top-10 left-28 text-lg shake">🐦</div>
+                    <div class="absolute top-6 left-32 text-lg shake">🐦</div>
+                    <div class="absolute top-12 left-36 text-lg shake">🐦</div>
+                    <div class="absolute top-8 left-40 text-lg shake">🐦</div>
+                </div>
+            `;
+            
+            activity.innerHTML = '<span class="text-red-400">⚠️ Behavior:</span> Mass flocking';
+            status.textContent = '⚠️ ALERT: Unusual bird gathering detected - earthquake precursor identified!';
+            status.classList.remove('text-gray-400');
+            status.classList.add('text-red-400');
+        }
+
+        function simulateBiometricAlert() {
+            const heartRates = ['heartRate1', 'heartRate2', 'heartRate3'];
+            const stress = document.getElementById('stressLevel');
+            const activity = document.getElementById('activityLevel');
+            const temp = document.getElementById('tempLevel');
+            const status = document.getElementById('biometricStatus');
+            
+            // Increase heart rates
+            heartRates.forEach(id => {
+                const element = document.getElementById(id);
+                const newRate = Math.floor(Math.random() * 40) + 100;
+                element.textContent = newRate;
+                element.classList.remove('text-green-400');
+                element.classList.add('text-red-400');
+            });
+            
+            stress.textContent = 'Elevated';
+            stress.classList.remove('text-green-400');
+            stress.classList.add('text-red-400');
+            
+            activity.textContent = 'Agitated';
+            activity.classList.remove('text-green-400');
+            activity.classList.add('text-red-400');
+            
+            temp.textContent = '39.8°C';
+            temp.classList.remove('text-green-400');
+            temp.classList.add('text-red-400');
+            
+            status.textContent = '⚠️ ALERT: Collective stress spike detected - seismic activity imminent!';
+            status.classList.remove('text-gray-400');
+            status.classList.add('text-red-400');
+        }
+
+        function simulateFusionAlert() {
+            const whaleData = document.getElementById('whaleData');
+            const whaleVocal = document.getElementById('whaleVocal');
+            const oceanTemp = document.getElementById('oceanTemp');
+            const oceanCurrent = document.getElementById('oceanCurrent');
+            const seismicData = document.getElementById('seismicData');
+            const seismicTrend = document.getElementById('seismicTrend');
+            const fusionMeter = document.querySelector('#fusionMeter > div');
+            const fusionScore = document.getElementById('fusionScore');
+            const status = document.getElementById('fusionStatus');
+            
+            // Update all data sources
+            whaleData.textContent = 'Migration: Abnormal';
+            whaleData.classList.add('text-red-400');
+            whaleVocal.textContent = 'Vocals: Distressed';
+            whaleVocal.classList.add('text-red-400');
+            
+            oceanTemp.textContent = 'Temp: 21.2°C';
+            oceanTemp.classList.add('text-yellow-400');
+            oceanCurrent.textContent = 'Current: Irregular';
+            oceanCurrent.classList.add('text-yellow-400');
+            
+            seismicData.textContent = 'Activity: Elevated';
+            seismicData.classList.add('text-red-400');
+            seismicTrend.textContent = 'Trend: Rising';
+            seismicTrend.classList.add('text-red-400');
+            
+            // Update fusion meter
+            fusionMeter.style.width = '85%';
+            fusionMeter.classList.remove('bg-green-400');
+            fusionMeter.classList.add('bg-red-500');
+            
+            fusionScore.textContent = 'Risk Score: 85% (CRITICAL)';
+            fusionScore.classList.remove('text-gray-400');
+            fusionScore.classList.add('text-red-400');
+            
+            status.textContent = '🚨 CRITICAL: Multi-sensor correlation indicates imminent tsunami threat!';
+            status.classList.remove('text-gray-400');
+            status.classList.add('text-red-400');
+        }
+
+        function simulateAlertSystem() {
+            const alerts = ['smsAlert', 'appAlert', 'sirenAlert', 'radioAlert'];
+            const status = document.getElementById('alertSystemStatus');
+            
+            // Activate all alert channels
+            alerts.forEach((alertId, index) => {
+                setTimeout(() => {
+                    const alert = document.getElementById(alertId);
+                    const dot = alert.querySelector('div');
+                    dot.classList.remove('bg-gray-500');
+                    dot.classList.add('bg-green-400', 'pulse-glow');
+                }, index * 500);
+            });
+            
+            status.textContent = '📢 ACTIVE: Emergency alert broadcast in progress - all channels activated!';
+            status.classList.remove('text-gray-400');
+            status.classList.add('text-green-400');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('techModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeTechModal();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'978e7a37b77210ca',t:'MTc1NjgzMTUyMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
